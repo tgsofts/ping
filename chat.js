@@ -95,7 +95,6 @@ function listenToMessages() {
   let isInitialLoad = true;
 
   unsubscribeMessages = onSnapshot(q, (snapshot) => {
-    // צפצוף רק כשנכנסת הודעה חדשה מחבר אחר לאחר הטעינה הראשונה
     if (!isInitialLoad) {
       snapshot.docChanges().forEach((change) => {
         if (change.type === "added") {
@@ -112,7 +111,7 @@ function listenToMessages() {
     container.innerHTML = "";
 
     const msgs = [];
-    snapshot.forEach((docSnap) => msgs.push(docSnap.data()));
+    snapshot.forEach((docSnap) => msgs.push({ id: docSnap.id, ...docSnap.data() }));
     msgs.reverse();
 
     msgs.forEach((msg) => {
@@ -127,8 +126,19 @@ function listenToMessages() {
       bubble.innerHTML = `
         ${!isMine ? `<div class="msg-sender">${escapeHtml(msg.senderName)}</div>` : ""}
         <div>${escapeHtml(msg.text)}</div>
-        <div class="msg-time">${timeStr}</div>
+        <div class="msg-footer">
+          <span class="msg-time">${timeStr}</span>
+          ${isMine ? `<button class="btn-del-msg" title="מחק הודעה">🗑️</button>` : ""}
+        </div>
       `;
+
+      if (isMine) {
+        bubble.querySelector(".btn-del-msg").addEventListener("click", async () => {
+          if (!confirm("למחוק הודעה זו?")) return;
+          await deleteDoc(doc(db, "chat_groups", currentGroupId, "messages", msg.id));
+        });
+      }
+
       container.appendChild(bubble);
     });
 

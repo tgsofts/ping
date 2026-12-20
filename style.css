@@ -285,3 +285,25 @@ input[type="password"] {
   flex-shrink: 0;
   direction: ltr;
 }
+/* שורה תחתונה בבועה וכפתור מחיקת הודעה */
+.msg-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-del-msg {
+  background: none;
+  border: none;
+  color: #8696a0;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.btn-del-msg:hover {
+  color: #d93025;
+}
