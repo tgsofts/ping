@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ping | צ'אט קבוצתי</title>
+
+  <!-- הגדרות התקנה למסך הבית (PWA) -->
+  <meta name="theme-color" content="#008069" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ping" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- כותרת עליונה -->
+    <header class="app-header">
+      <div class="header-info">
+        <h1 id="headerTitle">Ping</h1>
+        <span id="headerSubtitle" class="subtitle">צ'אט קבוצתי מהיר</span>
+      </div>
+      <div class="header-actions">
+        <button id="shareBtn" class="btn-icon hidden" title="שלח לחבר">📤 שלח לחבר</button>
+        <button id="adminToggleBtn" class="btn-icon" title="ניהול">⚙️ ניהול</button>
+        <button id="logoutBtn" class="btn-icon hidden" title="התנתק">יציאה</button>
+      </div>
+    </header>
+
+    <!-- מסך 1: כניסה לקבוצה -->
+    <main id="loginView" class="view active">
+      <div class="card">
+        <h2>הצטרפות לשיחה</h2>
+        <div id="groupInputWrapper">
+          <label for="groupIdInput">קוד קבוצה:</label>
+          <input type="text" id="groupIdInput" placeholder="הדבק קוד קבוצה..." />
+        </div>
+        <label for="phoneInput">מספר הטלפון שלך (כפי שהוזן ע"י המנהל):</label>
+        <input type="tel" id="phoneInput" placeholder="לדוגמה: 0501234567" />
+        <button id="joinBtn" class="btn-primary">כנס לקבוצה</button>
+        <p id="loginError" class="error-msg"></p>
+      </div>
+    </main>
+
+    <!-- מסך 2: פאנל ניהול (מוגן בסיסמה) -->
+    <main id="adminView" class="view hidden">
+      <!-- אימות מנהל -->
+      <div id="adminAuthBox" class="card">
+        <h2>כניסת מנהל</h2>
+        <input type="password" id="adminPassInput" placeholder="הזן סיסמת מנהל..." />
+        <button id="adminLoginBtn" class="btn-primary">אישור</button>
+        <button id="backFromAdminAuthBtn" class="btn-secondary">חזרה</button>
+        <p id="adminAuthError" class="error-msg"></p>
+      </div>
+
+      <!-- אזור ניהול קבוצות -->
+      <div id="adminDashboard" class="hidden">
+        <div class="card">
+          <div class="row-between">
+            <h2 id="formTitle">יצירת קבוצה חדשה</h2>
+            <button id="closeAdminBtn" class="btn-secondary">סגור ניהול</button>
+          </div>
+          
+          <input type="hidden" id="editGroupId" />
+          <label>שם הקבוצה:</label>
+          <input type="text" id="groupNameInput" placeholder="לדוגמה: צוות פרויקט / משפחה" />
+
+          <div class="row-between" style="margin-top: 12px;">
+            <label>משתתפים מורשים (עד 10):</label>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="pickContactsBtn" class="btn-small hidden">📒 מאנשי הקשר</button>
+              <button type="button" id="addMemberRowBtn" class="btn-small">+ הוסף ידנית</button>
+            </div>
+          </div>
+          <div id="membersListEditor" class="members-editor"></div>
+
+          <div class="form-actions">
+            <button id="saveGroupBtn" class="btn-primary">שמור קבוצה</button>
+            <button id="cancelEditBtn" class="btn-secondary hidden">ביטול עריכה</button>
+          </div>
+          <p id="adminMsg" class="info-msg"></p>
+        </div>
+
+        <!-- רשימת קבוצות קיימות -->
+        <div class="card">
+          <h3>קבוצות קיימות</h3>
+          <div id="existingGroupsList" class="groups-list">טוען קבוצות...</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- מסך 3: חלון הצ'אט -->
+    <main id="chatView" class="view hidden">
+      <div id="messagesContainer" class="messages-area"></div>
+      <form id="messageForm" class="message-input-bar">
+        <input type="text" id="messageInput" placeholder="הקלד הודעה..." autocomplete="off" required />
+        <button type="submit" class="btn-send">שלח</button>
+      </form>
+    </main>
+
+    <!-- כיתוב תחתון קבוע -->
+    <footer class="app-footer">
+      tgsofts - tziongvili@gmail.com - 0525914007
+    </footer>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
