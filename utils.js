@@ -28,9 +28,12 @@ export function showView(viewName) {
 }
 
 // שיתוף לינק הצטרפות ישיר לוואטסאפ
+// שיתוף לינק הצטרפות ישיר לוואטסאפ
 export function shareGroupLink(groupId, groupName) {
   const baseUrl = window.location.origin + window.location.pathname;
   const inviteUrl = `${baseUrl}?group=${encodeURIComponent(groupId)}`;
   const msg = `היי! הוזמנת לקבוצת ה-Ping "${groupName}". היכנס דרך הקישור והזן את מספר הטלפון שלך:\n${inviteUrl}`;
-  window.open(`https://wa.me{encodeURIComponent(msg)}`, "_blank");
+  const params = new URLSearchParams({ text: msg });
+  window.open("https://" + "wa.me/?" + params.toString(), "_blank");
 }
+
