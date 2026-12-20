@@ -10,6 +10,7 @@ import {
 
 
 
+import { isUserLoggedIn, loginAsAdminToGroup } from "./chat.js";
 
 import { db, ADMIN_PASSWORD } from "./firebase-config.js";
 import { normalizePhone, escapeHtml, showView, shareGroupLink } from "./utils.js";
@@ -66,12 +67,18 @@ async function loadAllGroups() {
     item.innerHTML = `
       <strong>${escapeHtml(data.name)}</strong> (${memberCount}/10 משתתפים)
       <div class="group-item-actions">
+          <button class="btn-primary btn-enter-item" style="margin-top:0; padding: 5px 10px; width: auto; font-size: 0.82rem;">💬 כנס לצ'אט</button>
+
         <button class="btn-small btn-share-item">📤 שלח לחבר</button>
         <button class="btn-secondary btn-edit-item" style="margin-top:0;">✏️ ערוך</button>
         <button class="btn-secondary btn-clear-msgs" style="margin-top:0;">🧹 נקה הודעות</button>
         <button class="btn-danger btn-del-item">🗑️ מחק קבוצה</button>
       </div>
     `;
+
+    item.querySelector(".btn-enter-item").addEventListener("click", () => {
+  loginAsAdminToGroup(gId, data);
+  });
 
     item.querySelector(".btn-share-item").addEventListener("click", () => {
       shareGroupLink(gId, data.name);

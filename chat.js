@@ -206,3 +206,16 @@ export function initChatEvents() {
     showView("login");
   });
 }
+
+// כניסה ישירה של המנהל לכל קבוצה מפאנל הניהול
+export function loginAsAdminToGroup(groupId, groupData) {
+  currentGroupId = groupId;
+  currentGroupData = groupData;
+  // אם המנהל רשום בקבוצה לפי טלפון שמור - נשתמש בשמו, אחרת יופיע כ"מנהל"
+  const saved = JSON.parse(localStorage.getItem("tgsofts_ping_session") || "{}");
+  const myPhone = saved.phone || "admin";
+  const myName = (groupData.members && groupData.members[myPhone]) || "מנהל";
+
+  currentUser = { phone: myPhone, name: myName };
+  enterChatScreen();
+}
