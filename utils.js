@@ -37,3 +37,43 @@ export function shareGroupLink(groupId, groupName) {
   window.open("https://" + "wa.me/?" + params.toString(), "_blank");
 }
 
+// הפקת צליל "פינג" קצר ונעים בעת קבלת הודעה חדשה
+let audioCtx = null;
+export let isSoundEnabled = true;
+
+export function toggleSound() {
+  isSoundEnabled = !isSoundEnabled;
+  return isSoundEnabled;
+}
+
+export function playNotificationSound() {
+  if (!isSoundEnabled) return;
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, now);
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.25);
+  } catch (e) {
+    // הדפדפן חסם צליל לפני אינטראקציה ראשונה עם המסך
+  }
+}
+

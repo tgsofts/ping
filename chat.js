@@ -12,10 +12,15 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
-
 import { db } from "./firebase-config.js";
-import { normalizePhone, escapeHtml, showView, shareGroupLink } from "./utils.js";
+import {
+  normalizePhone,
+  escapeHtml,
+  showView,
+  shareGroupLink,
+  playNotificationSound,
+  toggleSound
+} from "./utils.js";
 
 let currentGroupId = null;
 let currentGroupData = null;
@@ -75,6 +80,7 @@ export async function attemptLogin(groupId, rawPhone, silent = false) {
 function enterChatScreen() {
   document.getElementById("headerTitle").textContent = currentGroupData.name;
   document.getElementById("headerSubtitle").textContent = `מחובר/ת כ: ${currentUser.name}`;
+  document.getElementById("soundToggleBtn").classList.remove("hidden");
   document.getElementById("shareBtn").classList.remove("hidden");
   document.getElementById("logoutBtn").classList.remove("hidden");
   showView("chat");
@@ -86,8 +92,22 @@ function listenToMessages() {
 
   const msgsRef = collection(db, "chat_groups", currentGroupId, "messages");
   const q = query(msgsRef, orderBy("createdAt", "desc"), limit(50));
+  let isInitialLoad = true;
 
   unsubscribeMessages = onSnapshot(q, (snapshot) => {
+    // צפצוף רק כשנכנסת הודעה חדשה מחבר אחר לאחר הטעינה הראשונה
+    if (!isInitialLoad) {
+      snapshot.docChanges().forEach((change) => {
+        if (change.type === "added") {
+          const newMsg = change.doc.data();
+          if (newMsg.senderPhone !== currentUser.phone) {
+            playNotificationSound();
+          }
+        }
+      });
+    }
+    isInitialLoad = false;
+
     const container = document.getElementById("messagesContainer");
     container.innerHTML = "";
 
@@ -122,6 +142,13 @@ export function initChatEvents() {
     const gId = document.getElementById("groupIdInput").value;
     const phone = document.getElementById("phoneInput").value;
     attemptLogin(gId, phone);
+  });
+
+  const soundBtn = document.getElementById("soundToggleBtn");
+  soundBtn.addEventListener("click", () => {
+    const enabled = toggleSound();
+    soundBtn.textContent = enabled ? "🔔" : "🔕";
+    if (enabled) playNotificationSound();
   });
 
   document.getElementById("messageForm").addEventListener("submit", async (e) => {
@@ -163,6 +190,7 @@ export function initChatEvents() {
     currentUser = null;
     document.getElementById("headerTitle").textContent = "Ping";
     document.getElementById("headerSubtitle").textContent = "צ'אט קבוצתי מהיר";
+    document.getElementById("soundToggleBtn").classList.add("hidden");
     document.getElementById("shareBtn").classList.add("hidden");
     document.getElementById("logoutBtn").classList.add("hidden");
     showView("login");
