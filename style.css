@@ -236,6 +236,43 @@ input[type="password"] {
   margin-top: 4px;
 }
 
+/* סידור הטקסט, השעה וכפתור המחיקה באותה שורה */
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.msg-text {
+  word-break: break-word;
+}
+
+.msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.msg-meta .msg-time {
+  margin-top: 0;
+}
+
+.btn-del-msg {
+  background: none;
+  border: none;
+  color: #8696a0;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.btn-del-msg:hover {
+  color: #d93025;
+}
+
 .message-input-bar {
   display: flex;
   padding: 10px;
@@ -284,26 +321,4 @@ input[type="password"] {
   border-top: 1px solid #d1d7db;
   flex-shrink: 0;
   direction: ltr;
-}
-/* שורה תחתונה בבועה וכפתור מחיקת הודעה */
-.msg-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.btn-del-msg {
-  background: none;
-  border: none;
-  color: #8696a0;
-  font-size: 0.78rem;
-  cursor: pointer;
-  padding: 0 2px;
-  line-height: 1;
-}
-
-.btn-del-msg:hover {
-  color: #d93025;
 }

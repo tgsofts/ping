@@ -123,14 +123,17 @@ function listenToMessages() {
         ? msg.createdAt.toDate().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" })
         : "";
 
-      bubble.innerHTML = `
+            bubble.innerHTML = `
         ${!isMine ? `<div class="msg-sender">${escapeHtml(msg.senderName)}</div>` : ""}
-        <div>${escapeHtml(msg.text)}</div>
-        <div class="msg-footer">
-          <span class="msg-time">${timeStr}</span>
-          ${isMine ? `<button class="btn-del-msg" title="מחק הודעה">🗑️</button>` : ""}
+        <div class="msg-row">
+          <span class="msg-text">${escapeHtml(msg.text)}</span>
+          <span class="msg-meta">
+            <span class="msg-time">${timeStr}</span>
+            ${isMine ? `<button class="btn-del-msg" title="מחק הודעה">🗑️</button>` : ""}
+          </span>
         </div>
       `;
+
 
       if (isMine) {
         bubble.querySelector(".btn-del-msg").addEventListener("click", async () => {
