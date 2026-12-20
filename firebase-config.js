@@ -1,5 +1,5 @@
-import { initializeApp } from "https://gstatic.com";
-import { getFirestore } from "https://gstatic.com";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCsRvHUWfOKDAf7dK-ipS8_2PN9kgnrdqQ",
@@ -10,8 +10,8 @@ const firebaseConfig = {
   appId: "1:385982995359:web:764f0b3eef70de2f09fbaa"
 };
 
-// סיסמת המנהל לפתיחת וניהול קבוצות (שנה לסיסמה שלך)
-export const ADMIN_PASSWORD = "2175";
+// סיסמת המנהל לפתיחת וניהול קבוצות
+export const ADMIN_PASSWORD = "1234";
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
