@@ -1,4 +1,7 @@
+import { isUserLoggedIn } from "./chat.js";
 import {
+  db,
+  ADMIN_PASSWORD,
   collection,
   doc,
   getDocs,
@@ -6,10 +9,7 @@ import {
   updateDoc,
   deleteDoc,
   serverTimestamp
-} from "https://gstatic.com";
-
-import { isUserLoggedIn } from "./chat.js";
-import { db, ADMIN_PASSWORD } from "./firebase-config.js";
+} from "./firebase-config.js";
 import { normalizePhone, escapeHtml, showView, shareGroupLink } from "./utils.js";
 
 let isAdminAuthenticated = false;

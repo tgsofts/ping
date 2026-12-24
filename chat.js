@@ -1,4 +1,5 @@
 import {
+  db,
   collection,
   doc,
   getDoc,
@@ -10,9 +11,8 @@ import {
   limit,
   onSnapshot,
   serverTimestamp
-} from "https://gstatic.com";
+} from "./firebase-config.js";
 
-import { db } from "./firebase-config.js";
 import {
   normalizePhone,
   escapeHtml,
