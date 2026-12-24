@@ -22,6 +22,8 @@ import {
   toggleSound
 } from "./utils.js";
 
+import { registerUserForPush, sendGroupPushNotification } from "./push.js";
+
 let currentGroupId = null;
 let currentGroupData = null;
 let currentUser = null;
@@ -89,9 +91,14 @@ function enterChatScreen() {
   );
   document.getElementById("chatGroupMembers").textContent = memberNames.join(", ");
 
+  document.getElementById("pushEnableBtn").classList.remove("hidden");
   document.getElementById("soundToggleBtn").classList.remove("hidden");
   document.getElementById("shareBtn").classList.remove("hidden");
   document.getElementById("logoutBtn").classList.remove("hidden");
+
+  // רישום אוטומטי להתראות Push עבור הקבוצה
+  registerUserForPush(currentGroupId, currentUser.phone);
+
   showView("chat");
   listenToMessages();
 }
@@ -165,6 +172,12 @@ export function initChatEvents() {
     attemptLogin(gId, phone);
   });
 
+  document.getElementById("pushEnableBtn").addEventListener("click", () => {
+    if (currentGroupId && currentUser) {
+      registerUserForPush(currentGroupId, currentUser.phone);
+    }
+  });
+
   const soundBtn = document.getElementById("soundToggleBtn");
   soundBtn.addEventListener("click", () => {
     const enabled = toggleSound();
@@ -187,6 +200,15 @@ export function initChatEvents() {
       senderPhone: currentUser.phone,
       createdAt: serverTimestamp()
     });
+
+    // שליחת התראת Push לשאר חברי הקבוצה
+    sendGroupPushNotification(
+      currentGroupId,
+      currentGroupData.name,
+      currentUser.name,
+      currentUser.phone,
+      text
+    );
 
     // מחיקת הודעות ישנות מעבר ל-50 האחרונות
     const allSnap = await getDocs(query(msgsRef, orderBy("createdAt", "desc")));
@@ -211,6 +233,7 @@ export function initChatEvents() {
     currentUser = null;
     document.getElementById("headerTitle").textContent = "Ping";
     document.getElementById("headerSubtitle").textContent = "צ'אט קבוצתי מהיר";
+    document.getElementById("pushEnableBtn").classList.add("hidden");
     document.getElementById("soundToggleBtn").classList.add("hidden");
     document.getElementById("shareBtn").classList.add("hidden");
     document.getElementById("logoutBtn").classList.add("hidden");

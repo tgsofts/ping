@@ -15,6 +15,14 @@
   <link rel="manifest" href="./manifest.json" />
 
   <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      var s = document.createElement("script");
+      s.src = ["https://cdn.", "onesignal.com", "/sdks/web/v16/OneSignalSDK.page.js"].join("");
+      s.defer = true;
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <div class="app-container">
@@ -36,6 +44,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button id="pushEnableBtn" class="btn-icon hidden" title="הפעל התראות לטלפון">📲 התראות</button>
         <button id="shareBtn" class="btn-icon hidden" title="שלח לחבר">📤 שלח לחבר</button>
         <button id="soundToggleBtn" class="btn-icon hidden" title="צליל התראה">🔔</button>
         <button id="adminToggleBtn" class="btn-icon" title="ניהול">⚙️ ניהול</button>
