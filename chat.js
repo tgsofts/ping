@@ -10,7 +10,7 @@ import {
   limit,
   onSnapshot,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://gstatic.com";
 
 import { db } from "./firebase-config.js";
 import {
@@ -78,8 +78,17 @@ export async function attemptLogin(groupId, rawPhone, silent = false) {
 }
 
 function enterChatScreen() {
-  document.getElementById("headerTitle").textContent = currentGroupData.name;
+  document.getElementById("headerTitle").textContent = "Ping";
   document.getElementById("headerSubtitle").textContent = `מחובר/ת כ: ${currentUser.name}`;
+
+  // עדכון פס המידע של הקבוצה והמשתתפים
+  document.getElementById("chatGroupName").textContent = `👥 ${currentGroupData.name}`;
+  const membersMap = currentGroupData.members || {};
+  const memberNames = Object.entries(membersMap).map(([phone, name]) =>
+    phone === currentUser.phone ? `${name} (את/ה)` : name
+  );
+  document.getElementById("chatGroupMembers").textContent = memberNames.join(", ");
+
   document.getElementById("soundToggleBtn").classList.remove("hidden");
   document.getElementById("shareBtn").classList.remove("hidden");
   document.getElementById("logoutBtn").classList.remove("hidden");
@@ -123,7 +132,7 @@ function listenToMessages() {
         ? msg.createdAt.toDate().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" })
         : "";
 
-            bubble.innerHTML = `
+      bubble.innerHTML = `
         ${!isMine ? `<div class="msg-sender">${escapeHtml(msg.senderName)}</div>` : ""}
         <div class="msg-row">
           <span class="msg-text">${escapeHtml(msg.text)}</span>
@@ -133,7 +142,6 @@ function listenToMessages() {
           </span>
         </div>
       `;
-
 
       if (isMine) {
         bubble.querySelector(".btn-del-msg").addEventListener("click", async () => {
@@ -208,17 +216,4 @@ export function initChatEvents() {
     document.getElementById("logoutBtn").classList.add("hidden");
     showView("login");
   });
-}
-
-// כניסה ישירה של המנהל לכל קבוצה מפאנל הניהול
-export function loginAsAdminToGroup(groupId, groupData) {
-  currentGroupId = groupId;
-  currentGroupData = groupData;
-  // אם המנהל רשום בקבוצה לפי טלפון שמור - נשתמש בשמו, אחרת יופיע כ"מנהל"
-  const saved = JSON.parse(localStorage.getItem("tgsofts_ping_session") || "{}");
-  const myPhone = saved.phone || "admin";
-  const myName = (groupData.members && groupData.members[myPhone]) || "מנהל";
-
-  currentUser = { phone: myPhone, name: myName };
-  enterChatScreen();
 }

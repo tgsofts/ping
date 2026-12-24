@@ -20,9 +20,20 @@
   <div class="app-container">
     <!-- כותרת עליונה -->
     <header class="app-header">
-      <div class="header-info">
-        <h1 id="headerTitle">Ping</h1>
-        <span id="headerSubtitle" class="subtitle">צ'אט קבוצתי מהיר</span>
+      <div class="header-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="36" height="36">
+            <rect width="64" height="64" rx="16" fill="#25d366" />
+            <path d="M32 14c-11.6 0-21 8.2-21 18.3 0 4.6 2 8.8 5.2 12L13.5 52l8.7-2.9c3 1.1 6.2 1.7 9.8 1.7 11.6 0 21-8.2 21-18.3S43.6 14 32 14z" fill="#ffffff" />
+            <circle cx="24" cy="32" r="2.8" fill="#008069" />
+            <circle cx="32" cy="32" r="2.8" fill="#008069" />
+            <circle cx="40" cy="32" r="2.8" fill="#008069" />
+          </svg>
+        </div>
+        <div class="header-info">
+          <h1 id="headerTitle">Ping</h1>
+          <span id="headerSubtitle" class="subtitle">צ'אט קבוצתי מהיר</span>
+        </div>
       </div>
       <div class="header-actions">
         <button id="shareBtn" class="btn-icon hidden" title="שלח לחבר">📤 שלח לחבר</button>
@@ -96,6 +107,10 @@
 
     <!-- מסך 3: חלון הצ'אט -->
     <main id="chatView" class="view hidden">
+      <div class="chat-group-bar">
+        <div id="chatGroupName" class="chat-group-title"></div>
+        <div id="chatGroupMembers" class="chat-group-members"></div>
+      </div>
       <div id="messagesContainer" class="messages-area"></div>
       <form id="messageForm" class="message-input-bar">
         <input type="text" id="messageInput" placeholder="הקלד הודעה..." autocomplete="off" required />
